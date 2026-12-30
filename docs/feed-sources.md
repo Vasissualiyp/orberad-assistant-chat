@@ -51,5 +51,5 @@ the service for the count.
 
 ## Scripts
 
-`actl assistant-chat notice --title "..."` posts an item without writing a plugin. It is refused
+`orberad assistant-chat notice --title "..."` posts an item without writing a plugin. It is refused
 inside an agent.

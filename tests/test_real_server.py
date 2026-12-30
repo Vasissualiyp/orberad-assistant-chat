@@ -6,10 +6,10 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.testing import plugins, web
+from orberad.agents import records
+from orberad.testing import plugins, web
 
-from process_helpers import actl, wait_for
+from process_helpers import orberad, wait_for
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "/api/x/assistant-chat/"
@@ -18,11 +18,11 @@ BASE = "/api/x/assistant-chat/"
 @pytest.fixture
 def server(bridge_tree, real_tmux_bin, request, tmp_path, monkeypatch):
     fake = request.getfixturevalue("fake_bridge")  # there only with the bridge
-    fake.area("conv", "actl_assistant_chat.testing.fake_conv")
-    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "actl-server")
+    fake.area("conv", "orberad_assistant_chat.testing.fake_conv")
+    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "orberad-server")
     fake.write_config(home)
-    env = {"ACTL_HOME": str(home)}
-    monkeypatch.setenv("ACTL_HOME", str(home))
+    env = {"ORBERAD_HOME": str(home)}
+    monkeypatch.setenv("ORBERAD_HOME", str(home))
     with web.ServerProcess(env=env) as running:
         running.http = web.pair(running.url, running.pair_link)
         running.env, running.home, running.fake = env, home, fake
@@ -70,7 +70,7 @@ def test_the_assistant_on_a_real_server(server, tmp_path):
     # an agent linked by ref, then discussed
     work: Path = tmp_path / "work"
     work.mkdir()
-    done = actl(
+    done = orberad(
         server.env,
         "new",
         "-k",
@@ -98,7 +98,7 @@ def test_the_assistant_on_a_real_server(server, tmp_path):
     assert item["label"] == chip["ref"] and "bulb-order" in item["text"]
 
     # a notice from the command line is in Updates; marking it seen counts for every device
-    done = actl(server.env, "assistant-chat", "notice", "--title", "Build finished")
+    done = orberad(server.env, "assistant-chat", "notice", "--title", "Build finished")
     assert done.returncode == 0, done.stderr
     feed = get("feed")
     [notice] = [i for i in feed["items"] if i["src"] == "notices"]
@@ -109,7 +109,9 @@ def test_the_assistant_on_a_real_server(server, tmp_path):
     assert after == feed["unseen"] - 1
     assert other.get(BASE + "feed").json()["unseen"] == after
 
-    inside = actl({**server.env, "ACTL_AGENT": chip["ref"].split("/")[1]}, "assistant-chat", "ls")
+    inside = orberad(
+        {**server.env, "ORBERAD_AGENT": chip["ref"].split("/")[1]}, "assistant-chat", "ls"
+    )
     assert inside.returncode == 3 and "release" not in inside.stdout.lower()
 
     # the journal and the audit log hold ids and numbers, never a text

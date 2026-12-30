@@ -19,8 +19,8 @@ from pathlib import Path
 from . import data
 
 VERBS = {"list": {"ttl": 30}, "show": {"ttl": 10}}
-NOW_ENV = "ACTL_ASSISTANT_CHAT_FAKE_NOW"  # "real": the made-up times stand around the present
-REPLY_ENV = "ACTL_ASSISTANT_CHAT_FAKE_REPLY_S"  # how long a reply takes, default 1
+NOW_ENV = "ORBERAD_ASSISTANT_CHAT_FAKE_NOW"  # "real": the made-up times stand around the present
+REPLY_ENV = "ORBERAD_ASSISTANT_CHAT_FAKE_REPLY_S"  # how long a reply takes, default 1
 KEPT = "conv.json"
 
 
@@ -190,6 +190,6 @@ def answer(verb: str, params: dict, asks: list[dict], state: Path) -> dict:
 
 def handle(verb: str, request: dict, upload: bytes | None) -> dict:
     """The entry of the bridge's fake program."""
-    asks = log_asks(os.environ.get("ACTL_FAKE_BRIDGE_LOG", ""))
-    state = Path(os.environ["ACTL_FAKE_BRIDGE_STATE"])
+    asks = log_asks(os.environ.get("ORBERAD_FAKE_BRIDGE_LOG", ""))
+    state = Path(os.environ["ORBERAD_FAKE_BRIDGE_STATE"])
     return answer(verb, request.get("params") or {}, asks, state)

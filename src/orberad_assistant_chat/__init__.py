@@ -1,4 +1,4 @@
-"""The Assistant chat plugin of agentctl-core."""
+"""The Assistant chat plugin of orberad."""
 
 from __future__ import annotations
 
@@ -31,14 +31,14 @@ class _Contributor:
 
 
 def _cli(api: Any) -> None:
-    from agentctl_core.kernel.contrib import CliCommand
+    from orberad.kernel.contrib import CliCommand
 
     api.points.contribute(
         "core.cli",
         CliCommand(
             name="assistant-chat",
             help="talk with your assistant and read its feed",
-            target="actl_assistant_chat.cli:COMMAND",
+            target="orberad_assistant_chat.cli:COMMAND",
             # conversations are the person's: agents see and send nothing
             inside_agent="refuse",
         ),
@@ -46,7 +46,7 @@ def _cli(api: Any) -> None:
 
 
 def _web(api: Any, rt: Any) -> None:
-    from agentctl_core.kernel.contrib import AssetBundle, Policy, RateCategory, Route, SseEvent
+    from orberad.kernel.contrib import AssetBundle, Policy, RateCategory, Route, SseEvent
 
     from .routes import Handlers
     from .settings import contribution

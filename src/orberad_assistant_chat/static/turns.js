@@ -1,6 +1,6 @@
 // One message as an element. Yours is a text node; the assistant's `html` is the server's
 // escape-first Markdown (core's renderer), set with the sdk's setHtml and nothing else.
-import { setHtml } from '@actl/sdk';
+import { setHtml } from '@orberad/sdk';
 import { h } from './dom.js';
 import { actionsLine, timeText } from './logic.js';
 

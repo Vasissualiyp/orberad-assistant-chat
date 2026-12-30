@@ -1,5 +1,5 @@
 """Made-up conversations and notices for tests and screenshots. Times are around NOW; with
-ACTL_ASSISTANT_CHAT_FAKE_NOW=real the fakes move them to the present."""
+ORBERAD_ASSISTANT_CHAT_FAKE_NOW=real the fakes move them to the present."""
 
 from __future__ import annotations
 

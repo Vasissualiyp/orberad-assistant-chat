@@ -9,14 +9,14 @@ import re
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import plugins, web
+from orberad.testing import plugins, web
 
-from actl_assistant_chat.settings import SCHEMA, values
-from actl_assistant_chat.testing.fake_conv import REPLY_ENV
-from process_helpers import actl, wait_for
+from orberad_assistant_chat.settings import SCHEMA, values
+from orberad_assistant_chat.testing.fake_conv import REPLY_ENV
+from process_helpers import orberad, wait_for
 
 ROOT = Path(__file__).resolve().parents[1]
-STANDIN = "actl_assistant_chat.testing.standin:STANDIN"
+STANDIN = "orberad_assistant_chat.testing.standin:STANDIN"
 
 
 def test_the_manifest_and_the_tree():
@@ -35,7 +35,7 @@ def boot(tmp_path, monkeypatch, *, trees=(ROOT,), standin=STANDIN, config=""):
     if config:
         (home / "config" / "config.toml").write_text(config)
     if standin:
-        monkeypatch.setenv("ACTL_CONTRIB", standin)
+        monkeypatch.setenv("ORBERAD_CONTRIB", standin)
     return plugins.boot_with(list(trees), home=home)
 
 
@@ -124,9 +124,9 @@ def test_the_contributor_boots_without_this_plugin(tmp_path, monkeypatch):
 
 
 def test_with_the_real_bridge(tmp_path, monkeypatch, bridge_tree, request):
-    monkeypatch.setenv("ACTL_ASSISTANT_CHAT_FAKE_REPLY_S", "0.5")
+    monkeypatch.setenv("ORBERAD_ASSISTANT_CHAT_FAKE_REPLY_S", "0.5")
     fake = request.getfixturevalue("fake_bridge")
-    fake.area("conv", "actl_assistant_chat.testing.fake_conv")
+    fake.area("conv", "orberad_assistant_chat.testing.fake_conv")
     booted = boot(
         tmp_path,
         monkeypatch,
@@ -159,9 +159,9 @@ def test_a_reply_reaches_the_list_and_the_feed_by_itself(
     """What the person wrote is never news. The list read between their turn and the reply is not
     kept: once the reply is in, the list, its snippet and count, and the feed show it, and the pages
     are told, with nobody asking again."""
-    monkeypatch.setenv("ACTL_ASSISTANT_CHAT_FAKE_REPLY_S", "2")
+    monkeypatch.setenv("ORBERAD_ASSISTANT_CHAT_FAKE_REPLY_S", "2")
     fake = request.getfixturevalue("fake_bridge")
-    fake.area("conv", "actl_assistant_chat.testing.fake_conv")
+    fake.area("conv", "orberad_assistant_chat.testing.fake_conv")
     booted = boot(
         tmp_path,
         monkeypatch,
@@ -197,7 +197,7 @@ def test_a_reply_reaches_the_list_and_the_feed_by_itself(
     # the kept list is read again first, the pages are told after it: they hear of the reply
     wait_for(told)
     # the command line of another process reads the same kept list
-    shown = actl({"ACTL_HOME": str(tmp_path / "boot")}, "assistant-chat", "ls")
+    shown = orberad({"ORBERAD_HOME": str(tmp_path / "boot")}, "assistant-chat", "ls")
     assert shown.returncode == 0, shown.stderr
     [line] = [ln for ln in shown.stdout.splitlines() if ln.startswith("chat-1 ")]
     assert line.endswith(f"{before + 2} turns"), line
@@ -206,9 +206,9 @@ def test_a_reply_reaches_the_list_and_the_feed_by_itself(
 def test_with_the_schedules_plugin(tmp_path, monkeypatch, bridge_tree, schedules_tree, request):
     """Its failed runs stand in the one feed, beside the replies."""
     fake = request.getfixturevalue("fake_bridge")
-    fake.area("conv", "actl_assistant_chat.testing.fake_conv")
-    fake.area("schedules", "actl_schedules.testing.fake_schedules")
-    fake.area("switch", "actl_schedules.testing.fake_switch")
+    fake.area("conv", "orberad_assistant_chat.testing.fake_conv")
+    fake.area("schedules", "orberad_schedules.testing.fake_schedules")
+    fake.area("switch", "orberad_schedules.testing.fake_switch")
     booted = boot(
         tmp_path,
         monkeypatch,
@@ -246,7 +246,7 @@ def test_the_settings_are_web_settings_that_count_from_the_next_start():
 @pytest.mark.parametrize("args", [("--fixture",), ()], ids=["fixture", "real"])
 def test_the_web_may_save_both_settings_and_nothing_else(tmp_path, args):
     home = plugins.home_with(ROOT, tmp_path / "settings")
-    env = {"ACTL_HOME": str(home), "ACTL_CONTRIB": STANDIN, "PYTHONPATH": str(ROOT / "src")}
+    env = {"ORBERAD_HOME": str(home), "ORBERAD_CONTRIB": STANDIN, "PYTHONPATH": str(ROOT / "src")}
     with web.ServerProcess(*args, env=env) as server:
         http = web.pair(server.url, server.pair_link)
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
-from agentctl_core.kernel import redact
+from orberad.kernel import redact
 
 from .model import ChatError, ChatTurn, Conversation, conversation_from, one_line, turn_from
 

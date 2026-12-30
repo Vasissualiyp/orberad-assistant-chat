@@ -11,9 +11,9 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-from agentctl_core.kernel import text as core_text
+from orberad.kernel import text as core_text
 
-log = logging.getLogger("actl.assistant-chat")
+log = logging.getLogger("orberad.assistant-chat")
 
 CONV_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
 TURN_RE = CONV_RE

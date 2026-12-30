@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from actl_assistant_chat import model
-from actl_assistant_chat.model import ChatError
+from orberad_assistant_chat import model
+from orberad_assistant_chat.model import ChatError
 
 
 def test_control_characters_go_and_newlines_stay():

@@ -6,7 +6,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-from agentctl_core.kernel.contrib import SettingsSchema
+from orberad.kernel.contrib import SettingsSchema
 
 SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -22,7 +22,7 @@ SCHEMA: dict[str, Any] = {
         "notices": {
             "type": "boolean",
             "default": True,
-            "description": "Accept notices posted with `actl assistant-chat notice`",
+            "description": "Accept notices posted with `orberad assistant-chat notice`",
             "x-restart": True,
         },
     },

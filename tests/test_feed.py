@@ -6,9 +6,9 @@ import threading
 
 import pytest
 
-from actl_assistant_chat.feed import NOTICES_MAX, SEEN_IDS, iso
-from actl_assistant_chat.model import ChatError, epoch
-from actl_assistant_chat.testing.data import NOW as NOW_TEXT
+from orberad_assistant_chat.feed import NOTICES_MAX, SEEN_IDS, iso
+from orberad_assistant_chat.model import ChatError, epoch
+from orberad_assistant_chat.testing.data import NOW as NOW_TEXT
 
 NOW = epoch(NOW_TEXT)
 
@@ -75,7 +75,7 @@ def test_two_reads_at_once_both_get_every_source(world):
 
 
 def test_a_failing_and_a_slow_source_are_left_out(world, monkeypatch):
-    monkeypatch.setattr("actl_assistant_chat.feed.SOURCE_TIMEOUT_S", 0.3)
+    monkeypatch.setattr("orberad_assistant_chat.feed.SOURCE_TIMEOUT_S", 0.3)
     hold = threading.Event()
     world.extra += [
         Source("broken", [row("x")], fail=True),
@@ -192,8 +192,8 @@ class _Held:
 
 
 def test_what_the_person_wrote_is_never_news():
-    from actl_assistant_chat.feedsources import RepliesSource
-    from actl_assistant_chat.model import conversation_from
+    from orberad_assistant_chat.feedsources import RepliesSource
+    from orberad_assistant_chat.model import conversation_from
 
     def conv(ident, last_role=None, minute=58):
         found = {"id": ident, "title": ident, "updated": f"2030-06-01T11:{minute}:00+00:00"}

@@ -9,10 +9,10 @@ import sys
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
 
-from actl_assistant_chat.testing.fake_conv import NOW_ENV, REPLY_ENV
-from actl_assistant_chat.testing.standin import STATE_ENV
+from orberad_assistant_chat.testing.fake_conv import NOW_ENV, REPLY_ENV
+from orberad_assistant_chat.testing.standin import STATE_ENV
 
 pytest.importorskip("playwright.sync_api")
 
@@ -21,7 +21,9 @@ sys.path.insert(0, str(Path(__file__).parent))  # for `ui`
 import ui
 
 ROOT = Path(__file__).resolve().parents[2]
-CONTRIB = "actl_assistant_chat.testing.standin:STANDIN,actl_assistant_chat.testing.tagged:TAGGED"
+CONTRIB = (
+    "orberad_assistant_chat.testing.standin:STANDIN,orberad_assistant_chat.testing.tagged:TAGGED"
+)
 
 
 def pytest_collection_modifyitems(items):
@@ -60,14 +62,14 @@ class Server:
 @pytest.fixture
 def server(request, tmp_path, monkeypatch):
     """`@pytest.mark.parametrize("server", ["bare"], indirect=True)` serves without any bridge."""
-    monkeypatch.setenv("ACTL_HOME", str(tmp_path / "server"))
+    monkeypatch.setenv("ORBERAD_HOME", str(tmp_path / "server"))
     home = plugins.home_with(ROOT, tmp_path / "server")
     state = tmp_path / "standin"
     state.mkdir()
     env = {
-        "ACTL_HOME": str(home),
-        "ACTL_CONTRIB": "" if getattr(request, "param", "") == "bare" else CONTRIB,
-        "ACTL_HOST_NAME": "box1",
+        "ORBERAD_HOME": str(home),
+        "ORBERAD_CONTRIB": "" if getattr(request, "param", "") == "bare" else CONTRIB,
+        "ORBERAD_HOST_NAME": "box1",
         "PYTHONPATH": str(ROOT / "src"),
         STATE_ENV: str(state),
         NOW_ENV: "real",

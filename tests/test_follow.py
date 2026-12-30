@@ -7,12 +7,12 @@ import threading
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.store import JsonStore
 
-from actl_assistant_chat.follow import Follower, Wait, replied
-from actl_assistant_chat.model import ChatError, conversation_from
-from actl_assistant_chat.runtime import Runtime
+from orberad_assistant_chat.follow import Follower, Wait, replied
+from orberad_assistant_chat.model import ChatError, conversation_from
+from orberad_assistant_chat.runtime import Runtime
 
 MINE = "who runs the nightly checks?"
 
@@ -154,7 +154,7 @@ class Api:
 @pytest.fixture
 def sent(tmp_path, standin, monkeypatch):
     """A message whose reply is in, and a list the page read between the two."""
-    monkeypatch.setenv("ACTL_ASSISTANT_CHAT_FAKE_REPLY_S", "3600")
+    monkeypatch.setenv("ORBERAD_ASSISTANT_CHAT_FAKE_REPLY_S", "3600")
     client, api = NoLastRole(standin), Api(tmp_path)
     runtime = Runtime(api)
     services = {"command-bridge.client": client}
@@ -168,7 +168,7 @@ def sent(tmp_path, standin, monkeypatch):
     runtime.conversations.list()
     runtime.conversations.say("chat-1", MINE, source="web")
     runtime.conversations.list()
-    monkeypatch.setenv("ACTL_ASSISTANT_CHAT_FAKE_REPLY_S", "0")
+    monkeypatch.setenv("ORBERAD_ASSISTANT_CHAT_FAKE_REPLY_S", "0")
     return SimpleNamespace(runtime=runtime, client=client, api=api, standin=standin)
 
 

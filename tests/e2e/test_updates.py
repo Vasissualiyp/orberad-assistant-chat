@@ -5,11 +5,11 @@ from __future__ import annotations
 import ui
 from playwright.sync_api import expect
 
-from process_helpers import actl
+from process_helpers import orberad
 
 
 def notice(server, *args):
-    done = actl(server.env, "assistant-chat", "notice", *args)
+    done = orberad(server.env, "assistant-chat", "notice", *args)
     assert done.returncode == 0, done.stderr
 
 

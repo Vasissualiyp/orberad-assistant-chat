@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from actl_assistant_chat.model import ChatError
+from orberad_assistant_chat.model import ChatError
 
 
 def test_list_joins_agents_by_their_refs(world):
@@ -166,8 +166,8 @@ class _Program:
 
 
 def _conversations(program):
-    from actl_assistant_chat.bridge import Bridge
-    from actl_assistant_chat.conversations import Conversations
+    from orberad_assistant_chat.bridge import Bridge
+    from orberad_assistant_chat.conversations import Conversations
 
     return Conversations(bridge=Bridge(lambda: program), backend=lambda: None, journal=print)
 

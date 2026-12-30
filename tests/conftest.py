@@ -19,34 +19,34 @@ def _checkout(env: str, name: str) -> Path | None:
     return path if (path / "src").is_dir() else None
 
 
-BRIDGE = _checkout("ACTL_BRIDGE", "actl-command-bridge")
-SCHEDULES = _checkout("ACTL_SCHEDULES", "actl-schedules")
+BRIDGE = _checkout("ORBERAD_BRIDGE", "orberad-command-bridge")
+SCHEDULES = _checkout("ORBERAD_SCHEDULES", "orberad-schedules")
 NO_BRIDGE = (
-    "This test needs the command-bridge plugin: clone actl-command-bridge beside this clone, "
-    "or set ACTL_BRIDGE."
+    "This test needs the command-bridge plugin: clone orberad-command-bridge beside this clone, "
+    "or set ORBERAD_BRIDGE."
 )
 NO_SCHEDULES = (
-    "This test needs the schedules plugin: clone actl-schedules beside this clone, "
-    "or set ACTL_SCHEDULES."
+    "This test needs the schedules plugin: clone orberad-schedules beside this clone, "
+    "or set ORBERAD_SCHEDULES."
 )
 sys.path[:0] = [str(t / "src") for t in (ROOT, BRIDGE, SCHEDULES) if t]
 
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 
-from agentctl_core.kernel.clock import FakeClock  # noqa: E402 - the path is set above
-from agentctl_core.kernel.store import JsonStore  # noqa: E402
-from agentctl_core.model.types import Actor, StartSpec  # noqa: E402
-from agentctl_core.web.fixture import FixtureBackend  # noqa: E402
+from orberad.kernel.clock import FakeClock  # noqa: E402 - the path is set above
+from orberad.kernel.store import JsonStore  # noqa: E402
+from orberad.model.types import Actor, StartSpec  # noqa: E402
+from orberad.web.fixture import FixtureBackend  # noqa: E402
 
-from actl_assistant_chat.bridge import Bridge  # noqa: E402
-from actl_assistant_chat.conversations import Conversations  # noqa: E402
-from actl_assistant_chat.feed import Feed, Ledger, Notices  # noqa: E402
-from actl_assistant_chat.feedsources import NoticesSource, RepliesSource  # noqa: E402
-from actl_assistant_chat.testing.fake_conv import _epoch  # noqa: E402
-from actl_assistant_chat.testing.standin import StandinClient  # noqa: E402
+from orberad_assistant_chat.bridge import Bridge  # noqa: E402
+from orberad_assistant_chat.conversations import Conversations  # noqa: E402
+from orberad_assistant_chat.feed import Feed, Ledger, Notices  # noqa: E402
+from orberad_assistant_chat.feedsources import NoticesSource, RepliesSource  # noqa: E402
+from orberad_assistant_chat.testing.fake_conv import _epoch  # noqa: E402
+from orberad_assistant_chat.testing.standin import StandinClient  # noqa: E402
 
 if BRIDGE:
-    from actl_command_bridge.testing.pytest_plugin import fake_bridge  # noqa: F401
+    from orberad_command_bridge.testing.pytest_plugin import fake_bridge  # noqa: F401
 
 NOW = _epoch("2030-06-01T12:00:00+00:00")
 
@@ -67,15 +67,15 @@ def schedules_tree() -> Path:
 
 @pytest.fixture(autouse=True)
 def own_records(monkeypatch):
-    """Core keeps the records context of the first ACTL_HOME it saw; each test has its own."""
-    from agentctl_core.agents import records
+    """Core keeps the records context of the first ORBERAD_HOME it saw; each test has its own."""
+    from orberad.agents import records
 
     monkeypatch.setattr(records, "_current", None)
 
 
 @pytest.fixture(autouse=True)
 def quick_replies(monkeypatch):
-    monkeypatch.setenv("ACTL_ASSISTANT_CHAT_FAKE_REPLY_S", "0")
+    monkeypatch.setenv("ORBERAD_ASSISTANT_CHAT_FAKE_REPLY_S", "0")
 
 
 @pytest.fixture

@@ -1,8 +1,8 @@
 """An in-process stand-in for the service `command-bridge.client` 1.0 with `ask` and the area
 `conv`.
 
-For tests and screenshots without the bridge plugin. ACTL_CONTRIB entry:
-`actl_assistant_chat.testing.standin:STANDIN`. In its state directory it writes `calls.jsonl` and
+For tests and screenshots without the bridge plugin. ORBERAD_CONTRIB entry:
+`orberad_assistant_chat.testing.standin:STANDIN`. In its state directory it writes `calls.jsonl` and
 `asks.jsonl` and reads `modes.json` ({verb or "*": "ok" | "fail:<kind>" | "slow:<seconds>" |
 "unsupported"}; the verb "describe" decides whether the program can be reached)."""
 
@@ -18,7 +18,7 @@ from typing import Any
 
 from . import fake_conv
 
-STATE_ENV = "ACTL_ASSISTANT_CHAT_STANDIN_STATE"
+STATE_ENV = "ORBERAD_ASSISTANT_CHAT_STANDIN_STATE"
 VERBS = {"conv.list": {"ttl": 30}, "conv.show": {"ttl": 10}, "ask": {"stream": True}}
 _NO_STALE = ("forbidden", "not_found", "usage", "unsupported")
 

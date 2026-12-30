@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from actl_assistant_chat.bridge import Bridge, map_error
-from actl_assistant_chat.model import ChatError
+from orberad_assistant_chat.bridge import Bridge, map_error
+from orberad_assistant_chat.model import ChatError
 
 
 @pytest.fixture

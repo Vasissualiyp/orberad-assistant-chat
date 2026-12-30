@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from actl_assistant_chat.testing import fake_command_env, fake_conv
+from orberad_assistant_chat.testing import fake_command_env, fake_conv
 
 
 def test_the_reply_comes_after_a_moment(tmp_path, monkeypatch):
@@ -30,8 +30,8 @@ def test_the_area_reads_what_ask_was_told_from_the_log(tmp_path, monkeypatch):
         {"verb": "ask", "request": {"id": "d", "params": {"text": "two", "new": True}}},
     ]
     log.write_text("".join(json.dumps(line) + "\n" for line in lines))
-    monkeypatch.setenv("ACTL_FAKE_BRIDGE_LOG", str(log))
-    monkeypatch.setenv("ACTL_FAKE_BRIDGE_STATE", str(tmp_path))
+    monkeypatch.setenv("ORBERAD_FAKE_BRIDGE_LOG", str(log))
+    monkeypatch.setenv("ORBERAD_FAKE_BRIDGE_STATE", str(tmp_path))
     shown = fake_conv.handle("show", {"params": {"id": "c-1"}}, None)
     assert [t["text"] for t in shown["turns"] if t["role"] == "user"] == ["one", "more"]
     listed = fake_conv.handle("list", {"params": {}}, None)["conversations"]
@@ -47,7 +47,7 @@ def test_real_time_is_kept_from_the_first_call(tmp_path, monkeypatch):
 
 def test_the_environment_for_the_fake_program(tmp_path):
     env = fake_command_env(tmp_path)
-    assert env["ACTL_FAKE_BRIDGE_AREAS"] == "conv=actl_assistant_chat.testing.fake_conv"
+    assert env["ORBERAD_FAKE_BRIDGE_AREAS"] == "conv=orberad_assistant_chat.testing.fake_conv"
 
 
 def test_calls_at_once_lose_no_time_of_each_other(tmp_path):

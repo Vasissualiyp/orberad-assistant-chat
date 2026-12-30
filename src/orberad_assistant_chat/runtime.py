@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.types import Event
+from orberad.kernel.types import Event
 
 from .bridge import Bridge
 from .conversations import Conversations

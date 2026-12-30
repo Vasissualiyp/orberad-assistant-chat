@@ -69,5 +69,5 @@ in the conversation). `actions` as in `ask`.
 ## Linking agents to conversations
 
 An agent your assistant starts from a conversation can be shown on it: start it with
-`actl new --origin <your-slug> --ref assistant-chat=<conversation id> ...`.
+`orberad new --origin <your-slug> --ref assistant-chat=<conversation id> ...`.
 Your program must run outside any agent for that: core refuses `--origin` and `--ref` from inside one.

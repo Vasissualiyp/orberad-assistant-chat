@@ -17,7 +17,7 @@ import { chips } from './list.js';
 import { NOT_SHOWN } from './sheets.js';
 import { turnEl } from './turns.js';
 
-const DRAFT = 'actl.assistant-chat.draft.';
+const DRAFT = 'orberad.assistant-chat.draft.';
 
 const readDraft = (id) => {
   try {

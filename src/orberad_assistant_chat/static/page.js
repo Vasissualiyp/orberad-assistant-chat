@@ -7,7 +7,7 @@ import { ConversationList } from './list.js';
 import { newSheet } from './sheets.js';
 import { Updates } from './updates.js';
 
-const TAB_KEY = 'actl.assistant-chat.tab';
+const TAB_KEY = 'orberad.assistant-chat.tab';
 
 function storedTab() {
   try {

@@ -1,4 +1,4 @@
-"""`actl assistant-chat` as a person runs it, and refused inside an agent."""
+"""`orberad assistant-chat` as a person runs it, and refused inside an agent."""
 
 from __future__ import annotations
 
@@ -6,28 +6,28 @@ import json
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import plugins
+from orberad.testing import plugins
 
-from process_helpers import actl
+from process_helpers import orberad
 
 ROOT = Path(__file__).resolve().parents[1]
-STANDIN = "actl_assistant_chat.testing.standin:STANDIN"
+STANDIN = "orberad_assistant_chat.testing.standin:STANDIN"
 
 
 @pytest.fixture
 def env(tmp_path):
     home = plugins.home_with(ROOT, tmp_path / "cli")
     return {
-        "ACTL_HOME": str(home),
-        "ACTL_CONTRIB": STANDIN,
+        "ORBERAD_HOME": str(home),
+        "ORBERAD_CONTRIB": STANDIN,
         "PYTHONPATH": str(ROOT / "src"),
-        "ACTL_ASSISTANT_CHAT_STANDIN_STATE": str(tmp_path / "standin"),
-        "ACTL_ASSISTANT_CHAT_FAKE_REPLY_S": "0",
+        "ORBERAD_ASSISTANT_CHAT_STANDIN_STATE": str(tmp_path / "standin"),
+        "ORBERAD_ASSISTANT_CHAT_FAKE_REPLY_S": "0",
     }
 
 
 def run(env, *args, code=0, stdin=None):
-    done = actl(env, "assistant-chat", *args) if stdin is None else _piped(env, args, stdin)
+    done = orberad(env, "assistant-chat", *args) if stdin is None else _piped(env, args, stdin)
     assert done.returncode == code, (args, done.stdout, done.stderr)
     return done
 
@@ -37,7 +37,7 @@ def _piped(env, args, stdin):
     import subprocess
     import sys
 
-    from agentctl_core.testing import web
+    from orberad.testing import web
 
     return subprocess.run(
         [sys.executable, "-P", "-c", web.PERSON, "assistant-chat", *args],
@@ -89,7 +89,7 @@ def test_notices_and_the_feed(env):
 
 
 def test_notices_turned_off(env):
-    config = Path(env["ACTL_HOME"]) / "config" / "config.toml"
+    config = Path(env["ORBERAD_HOME"]) / "config" / "config.toml"
     with config.open("a") as handle:
         handle.write("\n[plugins.assistant-chat]\nnotices = false\n")
     run(env, "notice", "--title", "x", code=3)
@@ -99,6 +99,6 @@ def test_notices_turned_off(env):
     "args", [("ls",), ("show", "chat-1"), ("say", "chat-1", "x"), ("notice", "--title", "x")]
 )
 def test_everything_is_refused_inside_an_agent(env, args):
-    done = run({**env, "ACTL_AGENT": "fake-0123456789ab"}, *args, code=3)
+    done = run({**env, "ORBERAD_AGENT": "fake-0123456789ab"}, *args, code=3)
     assert "release" not in done.stdout.lower()
-    assert not (Path(env["ACTL_ASSISTANT_CHAT_STANDIN_STATE"]) / "calls.jsonl").exists()
+    assert not (Path(env["ORBERAD_ASSISTANT_CHAT_STANDIN_STATE"]) / "calls.jsonl").exists()

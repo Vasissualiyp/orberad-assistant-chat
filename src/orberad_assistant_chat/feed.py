@@ -15,12 +15,12 @@ from collections.abc import Callable, Sequence
 from dataclasses import asdict, replace
 from typing import Any
 
-from agentctl_core.kernel import redact
+from orberad.kernel import redact
 
 from .feedsources import ID_RE, FeedSource
 from .model import REF_RE, TONES, ChatError, FeedItem, epoch, item_from, one_line, plain, route_ok
 
-log = logging.getLogger("actl.assistant-chat")
+log = logging.getLogger("orberad.assistant-chat")
 
 RETENTION_S = 14 * 86400
 NOTICES_MAX = 500

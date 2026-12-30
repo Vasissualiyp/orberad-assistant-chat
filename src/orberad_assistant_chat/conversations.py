@@ -7,9 +7,9 @@ from collections.abc import Callable
 from dataclasses import asdict
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.errors import ActlError
-from agentctl_core.web.render.markdown import render_markdown
+from orberad.kernel import redact
+from orberad.kernel.errors import OrberadError
+from orberad.web.render.markdown import render_markdown
 
 from .bridge import NOT_CONFIGURED, Bridge
 from .brief import context_item
@@ -168,6 +168,6 @@ class Conversations:
             raise ChatError("not_found", NO_AGENT)
         try:
             view = backend.agent(ref)
-        except (ActlError, KeyError, ValueError):
+        except (OrberadError, KeyError, ValueError):
             raise ChatError("not_found", NO_AGENT) from None
         return self.new(text, source=source, context=(context_item(view),))

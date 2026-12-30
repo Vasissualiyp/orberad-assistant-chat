@@ -1,11 +1,11 @@
 """For browser tests and screenshots on the fixture server only: two made-up agents linked to the
-first conversation. ACTL_CONTRIB entry: `actl_assistant_chat.testing.tagged:TAGGED`."""
+first conversation. ORBERAD_CONTRIB entry: `orberad_assistant_chat.testing.tagged:TAGGED`."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.model.types import Actor, StartSpec
+from orberad.model.types import Actor, StartSpec
 
 AGENTS = ("build-docs", "nightly-tests")
 

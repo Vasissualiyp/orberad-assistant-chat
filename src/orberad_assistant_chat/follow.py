@@ -16,7 +16,7 @@ from typing import Any
 
 from .model import ChatError, Conversation
 
-log = logging.getLogger("actl.assistant-chat")
+log = logging.getLogger("orberad.assistant-chat")
 
 STEPS = (1.0, 1.0, 2.0, 2.0, 3.0, 3.0, 5.0, 5.0, 10.0)  # seconds between looks
 DEADLINE_S = 300.0  # a reply that takes longer is noticed at the next list

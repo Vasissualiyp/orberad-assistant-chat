@@ -9,7 +9,7 @@ from typing import Any, Protocol
 
 from .model import epoch
 
-log = logging.getLogger("actl.assistant-chat")
+log = logging.getLogger("orberad.assistant-chat")
 
 POINT = "assistant-chat.feed_sources"
 ID_RE = re.compile(r"^[a-z][a-z0-9-]{0,39}$")
@@ -26,7 +26,7 @@ class FeedSource(Protocol):
 
 
 def validate(item: Any, owner: str) -> None:
-    from agentctl_core.kernel.errors import PointError
+    from orberad.kernel.errors import PointError
 
     ident, label = getattr(item, "id", None), getattr(item, "label", None)
     if not (isinstance(ident, str) and ID_RE.fullmatch(ident)):
@@ -38,7 +38,7 @@ def validate(item: Any, owner: str) -> None:
 
 
 class NoticesSource:
-    """Items posted with `actl assistant-chat notice`."""
+    """Items posted with `orberad assistant-chat notice`."""
 
     id = "notices"
     label = "Notices"

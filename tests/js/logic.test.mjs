@@ -17,7 +17,7 @@ import {
   sourceChips,
   staleText,
   MAX_SEND,
-} from '../../src/actl_assistant_chat/static/logic.js';
+} from '../../src/orberad_assistant_chat/static/logic.js';
 
 const T = (id, ts, role = 'assistant', text = id) => ({ id, ts, role, text });
 

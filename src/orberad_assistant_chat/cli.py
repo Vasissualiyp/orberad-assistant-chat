@@ -1,4 +1,4 @@
-"""The command `actl assistant-chat`. Core refuses all of it inside an agent."""
+"""The command `orberad assistant-chat`. Core refuses all of it inside an agent."""
 
 from __future__ import annotations
 
@@ -115,7 +115,7 @@ class Command:
             if json_wanted:
                 print(json.dumps({"error": error.message, "code": error.kind}), file=sys.stderr)
             else:
-                print(f"actl assistant-chat: {error.message}", file=sys.stderr)
+                print(f"orberad assistant-chat: {error.message}", file=sys.stderr)
             return EXIT.get(error.kind, 1)
         print(json.dumps(answer, ensure_ascii=False) if json_wanted else text, file=out)
         return 0

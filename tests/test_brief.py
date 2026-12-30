@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from actl_assistant_chat.brief import CONTEXT_MAX, context_item
+from orberad_assistant_chat.brief import CONTEXT_MAX, context_item
 
 
 def view(**record):

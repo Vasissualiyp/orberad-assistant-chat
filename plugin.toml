@@ -2,7 +2,7 @@ manifest = 1
 id = "assistant-chat"
 name = "Assistant chat"
 version = "0.1.0"
-description = "Talk with your assistant in agentctl and see one feed of what happened outside your agents."
+description = "Talk with your assistant in Orberad and see one feed of what happened outside your agents."
 license = "AGPL-3.0-or-later"
 
 [requires]
@@ -24,4 +24,4 @@ files = []
 programs = ["your assistant, through the command-bridge plugin"]
 
 [entry]
-python = "actl_assistant_chat:contributor"
+python = "orberad_assistant_chat:contributor"
