@@ -1,0 +1,27 @@
+manifest = 1
+id = "assistant-chat"
+name = "Assistant chat"
+version = "0.1.0"
+description = "Talk with your assistant in agentctl and see one feed of what happened outside your agents."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+command-bridge = ">=0.1,<1"
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = [{name = "an assistant program", reason = "conversations and messages go to it, through the command-bridge plugin; without it only the Updates tab works", optional = true}]
+
+[uses]
+network = []
+files = []
+programs = ["your assistant, through the command-bridge plugin"]
+
+[entry]
+python = "actl_assistant_chat:contributor"

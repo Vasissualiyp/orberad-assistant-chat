@@ -1,0 +1,152 @@
+/* The open conversation: its head, the messages, and the message box. */
+.ac-main,
+.ac-conv {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.ac-conv {
+  flex: 1;
+}
+.ac-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--head);
+  padding: var(--s2) var(--s4);
+  border-bottom: 1px solid var(--border);
+}
+.ac-heading {
+  min-width: 0;
+  flex: 1;
+  font-size: var(--t-sm);
+}
+.ac-heading h2 {
+  margin: 0;
+  font-size: var(--t-lg);
+  line-height: var(--lh-lg);
+  overflow-wrap: anywhere;
+}
+.ac-head .ac-back {
+  display: none;
+}
+.ac-problem {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s4);
+}
+.ac-turns {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s3);
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--s4);
+}
+.ac-turns > .btn {
+  align-self: center;
+}
+.ac-turn {
+  flex: none;
+  align-self: flex-start;
+  max-width: min(46rem, 92%);
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.ac-turn.ac-mine {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+.ac-turn.ac-pending {
+  border-style: dashed;
+}
+.ac-turn header,
+.ac-turn footer {
+  font-size: var(--t-xs);
+}
+.ac-mine .ac-body {
+  white-space: pre-wrap;
+}
+.ac-body p,
+.ac-body ul,
+.ac-body ol,
+.ac-body pre,
+.ac-body blockquote {
+  margin: var(--s1) 0;
+}
+.ac-body pre {
+  white-space: pre-wrap;
+  padding: var(--s2);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: var(--t-code);
+}
+.ac-body blockquote {
+  padding-left: var(--s3);
+  border-left: 3px solid var(--border);
+}
+.ac-body a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.ac-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.ac-body :is(th, td) {
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--border);
+}
+.ac-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+  padding: var(--s2) var(--s4) var(--s3);
+  border-top: 1px solid var(--border);
+}
+.ac-composer[hidden],
+.ac-closed[hidden] {
+  display: none;
+}
+.ac-composer .ac-input {
+  flex: 1;
+  min-width: 0;
+  max-height: 30vh;
+  resize: vertical;
+}
+.ac-composer .btn {
+  min-height: 44px;
+}
+.ac-closed {
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .ac-head .ac-back {
+    display: inline-flex;
+  }
+  .ac-head {
+    padding: var(--s2);
+  }
+  /* the title keeps its width; the agents go below it */
+  .ac-head .ac-chips {
+    flex-basis: 100%;
+  }
+  .ac-turns {
+    padding: var(--s3) var(--s2);
+  }
+  .ac-composer {
+    padding: var(--s2);
+  }
+}
