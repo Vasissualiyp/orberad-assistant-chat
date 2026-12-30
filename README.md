@@ -1,5 +1,7 @@
 # orberad-assistant-chat
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): talk with your own assistant in Orberad,
 ask it about an agent, and see one feed of what happened outside your agents.
 
